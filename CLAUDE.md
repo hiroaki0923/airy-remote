@@ -25,7 +25,8 @@ INF をマルチキャストで受ける処理は feature flag（`-listensForAnn
 - `docs/airy-protocol.md` — 快適エアリーの ECHONET Lite 仕様。EPC、バイト配置、テストベクタ、兄弟リポジトリの誤りを載せている。
   確度（observed / implemented / documented / inferred）と出典は、各記述の末尾か、節や表の頭に付けてある。
   付いていない記述を見つけたら、根拠を確かめて付け足す
-- `docs/investigation.md` — 実機で確かめる項目（現地／家のホスト／どこでもできる、の区別つき）、公式アプリが動かない件の切り分け
+- `docs/investigation.md` — まだ分かっていないことと確かめ方（現地／家のホスト／どこでもできる、の区別つき）、公式アプリで見つからないときの切り分け、確かめたことの索引。
+  確かめ終えたことは、打ち消し線で残さず、「確かめたこと」の表に移す（中身は `docs/airy-protocol.md` に書く）
 - `docs/igmp-snooping.md` — 家庭用ルーターの IGMP snooping の出荷時の設定と、ECHONET Lite の機器が「見つからない」ときに挙がっている原因（2026-12-21 に Web で調べた）。
   公式アプリが見つけられない件の案内を書くときに読む。この文書では、製品の名前を「エアリー」と略さず「快適エアリー」と書く（2026-12-21、ユーザーの指摘）
 
@@ -506,7 +507,7 @@ Xcode Cloud（`ci_scripts/`。リポジトリのルートに置く。置くだ�
 - `.localNetworkDenied` が文書化されているのは TCP の `NWConnection` だけ（TN3179）。このアプリは BSD ソケットを使うので、許可を見るためだけに、
   この端末のサブネットの隣（ふつうはルーター）の TCP 9 番へ `NWConnection` を1つ作り、その path を読んだら閉じる（BD Bridge と同じ）。
   送信そのものの拒否は、これまでどおりタイムアウトと送信エラーで判断する。
-  iOS で `sendto()` が返す errno は実機で確かめる（`docs/investigation.md` の「iOS 側の確認」）
+  iOS で `sendto()` が返す errno は実機で確かめる（`docs/investigation.md` の「まだ分かっていないこと」の「iOS」）
 - `com.apple.developer.networking.multicast` は、どの API を使う場合でも、マルチキャストとブロードキャストの送受信に必須。ユニキャストには要らない。
   この entitlement は管理対象の capability で、チームの Account Holder が申請する。承認されるまでは開発ビルドでも実機で使えない。
   **MVP はこの entitlement 無しで動かす**
