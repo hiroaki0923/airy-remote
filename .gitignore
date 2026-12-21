@@ -1,0 +1,37 @@
+# 実機のキャプチャ、ログ、値のスナップショットを置く場所
+local/
+
+# この Mac だけの作業メモ
+CLAUDE.local.md
+*.pcap
+*.pcapng
+*.log
+
+# 配布物（コミットしない）
+airy_homerc_*.zip
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.apk
+*.ipa
+
+# AiryRemote.xcodeproj と AiryRemote/Info.plist は、XcodeGen が project.yml から生成したものをコミットする（Xcode Cloud がプロジェクトを見つけられるように）。
+# 利用者ごとの状態（フォルダ名に Mac のアカウント名が入る）はコミットしない
+AiryRemote.xcodeproj/xcuserdata/
+AiryRemote.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Xcode / SwiftPM
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+
+# 署名まわり（Team ID は Signing.local.xcconfig にだけ書く）
+Signing.local.xcconfig
+*.p12
+*.mobileprovision
+AuthKey_*.p8
+.env
+
+.DS_Store

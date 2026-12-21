@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- 色合い用: 灰色だけで描く。iOS が、明るいところほど濃く、利用者の選んだ色を乗せる -->
+  <defs>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#313131"/>
+      <stop offset="1" stop-color="#141414"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C4C4C4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#dark)"/>
+  <path d="M512 196 L824 468 V776 a56 56 0 0 1 -56 56 H256 a56 56 0 0 1 -56 -56 V468 Z"
+        fill="url(#light)" stroke="url(#light)" stroke-width="56" stroke-linejoin="round"/>
+  <g fill="none" stroke-width="44" stroke-linecap="round">
+    <path d="M320 528 q48 -52 96 0 t96 0 t96 0 t96 0" stroke="#1E1E1E"/>
+    <path d="M320 640 q48 -52 96 0 t96 0 t96 0 t96 0" stroke="#4A4A4A"/>
+    <path d="M320 752 q48 -52 96 0 t96 0 t96 0 t96 0" stroke="#777777"/>
+  </g>
+</svg>

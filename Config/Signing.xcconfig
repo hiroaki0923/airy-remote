@@ -1,0 +1,13 @@
+// 実機向けビルドの署名。Team ID（DEVELOPMENT_TEAM）はコミットしない。
+// gitignore 済みの Signing.local.xcconfig（このファイルと同じフォルダ）に書き、このファイルがあれば読み込む:
+//
+//   echo 'DEVELOPMENT_TEAM = <Team ID>' > Config/Signing.local.xcconfig
+//
+// Xcode の Signing & Capabilities で Team を選ぶと project ファイルに書かれ、次の xcodegen generate で消える。こちらは消えない。
+// Signing.local.xcconfig が無ければ署名しないビルドになる（シミュレータにはそれで足りる）。
+
+// ビルド番号。Xcode Cloud では、ci_scripts/ci_post_clone.sh が Signing.local.xcconfig に CI_BUILD_NUMBER を書いて上書きする
+CURRENT_PROJECT_VERSION = 1
+
+// 後に書いた定義が勝つので、include は最後に置く
+#include? "Signing.local.xcconfig"

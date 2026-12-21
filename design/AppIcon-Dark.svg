@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- 暗い外観用: 暗い地に、明るい版の地の色をした家。波は地の色で抜く -->
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2A44"/>
+      <stop offset="1" stop-color="#0A1220"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58CFF5"/>
+      <stop offset="1" stop-color="#2A74E8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#night)"/>
+  <path d="M512 196 L824 468 V776 a56 56 0 0 1 -56 56 H256 a56 56 0 0 1 -56 -56 V468 Z"
+        fill="url(#sky)" stroke="url(#sky)" stroke-width="56" stroke-linejoin="round"/>
+  <g fill="none" stroke="#0E1A2E" stroke-width="44" stroke-linecap="round">
+    <path d="M320 528 q48 -52 96 0 t96 0 t96 0 t96 0"/>
+    <path d="M320 640 q48 -52 96 0 t96 0 t96 0 t96 0" stroke-opacity="0.8"/>
+    <path d="M320 752 q48 -52 96 0 t96 0 t96 0 t96 0" stroke-opacity="0.6"/>
+  </g>
+</svg>
