@@ -12,8 +12,6 @@ struct UnitScreen: View {
     @Environment(AppModel.self) private var model
     /// 全体のシート（主電源、運転モード、外気温、おでかけ）
     @State private var showingUnitSheet = false
-    @State private var renaming = false
-    @State private var draftName = ""
     /// 起動引数 `-openUnit YES`（か `-openTimer YES`）の全体のシートを、一度だけ開く
     @State private var openedFromArgument = false
     /// 起動引数 `-openSettings YES`（か、その先まで開く `-openDiagnostics YES`）で設定画面を開く
@@ -55,15 +53,6 @@ struct UnitScreen: View {
             // 大きな見出しの分だけタイルを上に寄せる（系統 C までスクロールせずに見えるように）
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        draftName = model.names.unit
-                        renaming = true
-                    } label: {
-                        Image(systemName: "pencil")
-                    }
-                    .accessibilityLabel("ゾーンの名前を変える")
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showingSettings = true
@@ -78,13 +67,6 @@ struct UnitScreen: View {
                         UnitSwitcher()
                     }
                 }
-            }
-            .alert("ゾーンの名前", isPresented: $renaming) {
-                TextField(AppModel.defaultUnitName, text: $draftName)
-                Button("キャンセル", role: .cancel) {}
-                Button("保存") { model.setUnitName(draftName) }
-            } message: {
-                Text("名前は快適エアリーから読み取れないので、この iPhone にだけ保存します。")
             }
             .sheet(isPresented: $showingUnitSheet) {
                 UnitSheet()
