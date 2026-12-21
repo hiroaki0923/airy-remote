@@ -29,6 +29,8 @@ struct UnitSheet: View {
             }
             .navigationDestination(for: AiryTimerMode.self) { TimerScheduleScreen(mode: $0) }
         }
+        .onAppear { model.watchPeakCut(true) }
+        .onDisappear { model.watchPeakCut(false) }
         .onAppear {
             if UserDefaults.standard.bool(forKey: DefaultsKey.openTimer), path.isEmpty {
                 path = [model.unit?.mode.flatMap(AiryTimerMode.init) ?? .heating]
@@ -64,6 +66,16 @@ struct UnitSheet: View {
             ModeSection(unit: unit)
 
             TimerSection(unit: unit)
+
+            if let peakCut = unit.peakCut {
+                Section {
+                    LabeledContent("ピークカット", value: peakCut ? "ON" : "OFF")
+                        .accessibilityIdentifier("peakCut")
+                } footer: {
+                    Text("おすすめタイマーを使っている系統を、昼間（お買い求め時の設定では 13〜16 時）止めて、電気代を抑えます。"
+                         + "ON／OFF と時刻は、壁のリモコンで設定します。")
+                }
+            }
 
             MotionSensorSection(unit: unit)
 

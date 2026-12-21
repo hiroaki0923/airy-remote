@@ -26,6 +26,8 @@ final class AppModel {
     private(set) var setpointRange: ClosedRange<Int>
     /// 主電源を入れた後に、このアプリで切る前に停止していた系統を停止に戻すか（CLAUDE.md「主電源」）。既定は戻さない（公式アプリと同じ）
     private(set) var restoresChannelsAfterPowerOn: Bool
+    /// 全体のシートを開いていて、ピークカット（0xF9）も読んでいるか（`watchPeakCut`）
+    private(set) var watchesPeakCut = false
     /// 主電源を入れてから系統を戻すまでの待ち時間（秒）
     private(set) var restoreDelaySeconds: Int
     /// いま相手にしているエアリーの名前
@@ -610,6 +612,14 @@ final class AppModel {
             } catch is CancellationError {
                 return nil
             } catch {}
+            // ピークカット（0xF9）は、全体のシートを開いている間だけ読む。読めなくても、読み出しは失敗にしない
+            if watchesPeakCut {
+                do {
+                    polled = try await connection.readPeakCut()
+                } catch is CancellationError {
+                    return nil
+                } catch {}
+            }
             guard connection === self.connection else { return nil }
             readProblem = nil
             refindOutcome = nil
@@ -627,6 +637,18 @@ final class AppModel {
         } catch {
             guard connection === self.connection else { return nil }
             return Self.readProblem(error)
+        }
+    }
+
+    // MARK: - ピークカット
+
+    /// 全体のシートを開いている間は、定期の読み出しのたびにピークカット（0xF9）も読む。開いたときは、すぐに読む。
+    /// ピークカットは壁のリモコンで変えても INF が来ないので、読むしかない。ふだんの読み出しは公式アプリと同じ 12 個のままにする
+    func watchPeakCut(_ on: Bool) {
+        guard watchesPeakCut != on else { return }
+        watchesPeakCut = on
+        if on {
+            Task { await refresh() }
         }
     }
 

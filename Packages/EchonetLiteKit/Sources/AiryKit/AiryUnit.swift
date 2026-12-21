@@ -56,6 +56,20 @@ public struct AiryUnit: Sendable, Hashable, Identifiable {
         return AiryToggle(byte: status[1])
     }
 
+    /// ピークカット（`F9[154]`）。`01` で ON、`00` で OFF。読んでいない、短い、ほかの値のときは nil。
+    /// 壁のリモコンで設定するもので、おすすめタイマーを使っている系統を、昼間（出荷時は 13〜16 時）止める
+    public var peakCut: Bool? {
+        guard let value = properties[AiryEPC.peakCut], value.count > Self.peakCutIndex else { return nil }
+        switch value[Self.peakCutIndex] {
+        case 0x01: return true
+        case 0x00: return false
+        default: return nil
+        }
+    }
+
+    /// 0xF9 の中で、ピークカットのバイトの位置
+    public static let peakCutIndex = 154
+
     /// 異常発生状態（0x88）。`0x41` 異常あり、`0x42` 異常なし。ほかの値と読めなかったときは nil
     public var fault: Bool? {
         switch single(AiryEPC.fault) {

@@ -32,6 +32,9 @@ public enum AiryEPC {
     public static let timerSchedulesAB: UInt8 = 0xF4
     /// おすすめタイマーの時間帯のうち、系統 C と D の分。公式アプリは 0xF4 と同じ SetC で送る
     public static let timerSchedulesCD: UInt8 = 0xF5
+    /// 壁のリモコンの設定が入っているらしいもの（173 バイト）。分かっているのは、`F9[154]` がピークカット（`01` ON、`00` OFF）であることだけ。
+    /// ネットワークから `F9[154]` を書いても、ピークカットにはならなかった（docs/airy-protocol.md §5）ので、読むだけにする
+    public static let peakCut: UInt8 = 0xF9
     /// 系統ごとの室温
     public static let roomTemperatures: UInt8 = 0xFA
 
