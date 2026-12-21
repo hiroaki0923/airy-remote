@@ -73,7 +73,8 @@ INF をマルチキャストで受ける処理は feature flag（`-listensForAnn
     「通信の口」「聞いて回る」のような作る側の言い回しも使わない。コマンドと型の名前（`fake-airy`、`FakeAiryCore`）はそのまま
 - ライセンスは MIT（2026-12-21。BD Bridge と同じ。`LICENSE`）
 - 送風（壁のリモコンの送風スイッチ。`F0[0]`）は作らない（2026-12-21。系統 B だけのもので、送風スイッチが無い機種もあり、使える条件もはっきりしないため）。
-  ピークカットは入れたいが、ネットワークから書いても効かなかったので、書き方が分かるまで作らない（同じ日）
+  ピークカットは、ネットワークから書いても効かなかったので、全体のシートに ON／OFF を表示するだけにした（同じ日。切り替えは、書き方が分かったら考える）。
+  0xF9 は、シートを開いている間だけ、定期の読み出しのたびに別の Get で読む（`AppModel.watchPeakCut`。ふだんの 12 個は公式アプリと同じまま）
 - ベース運転（公式アプリの全体の画面の「変更する／しない」）は作らない（2026-12-21。公式アプリで切り替えても、機器に残るものが見えなかった。→「実装上の制約」）
 - 公式アプリについてリポジトリに書くのは、どう振る舞ったかだけ（2026-12-21。→「公式アプリについて書くこと」）
 - コミットは main に直接積まず、ブランチで作って pull request にする（リポジトリは GitHub の `hiroaki0923/airy-remote`。マージするのはユーザー）
@@ -256,7 +257,7 @@ Xcode Cloud（`ci_scripts/`。リポジトリのルートに置く。置くだ�
   - `DefaultsKey`: UserDefaults のキー（起動引数の名前も兼ねる）。系統とゾーンの名前は `AiryIdentity.settingsKey` ごとに置く。
     選んでいる1台は `identity`、覚えている一覧は `units`（一覧を持たない版が保存したものは、`identity` の1台だけの一覧として読む）
   - 画面: `SetupScreen`（「快適エアリーを探す」、見つかったものから選ぶ、「IP アドレスを指定する」の IP の入力と確認、デモ）、`UnitScreen`（系統の操作はすべてここ）、
-    `UnitSheet`（全体の操作と、系統ごとの人感連動）、`TimerScheduleScreen`（おすすめタイマーの時間帯。`UnitSheet` から進む）、`SettingsScreen`。系統のシートは無い。
+    `UnitSheet`（全体の操作と、系統ごとの人感連動、ピークカットの表示）、`TimerScheduleScreen`（おすすめタイマーの時間帯。`UnitSheet` から進む）、`SettingsScreen`。系統のシートは無い。
     `UnitScreen` の部品は、ファイルを分けてある: `UnitScreen.swift`（画面、切り替えのメニュー、タイルの並び）、`UnitTile.swift`（全体のタイルと帯）、
     `ChannelTile.swift`（系統のタイル）、`TileParts.swift`（タイルが共有する部品、記号の丸、失敗の一覧）、`UnitBanners.swift`（上に出す帯と「更新」の注記）。
     `AppModel` が画面に渡す値の型（`Control`、`ScanOutcome`、`ReadProblem` など）は `AppModelTypes.swift`

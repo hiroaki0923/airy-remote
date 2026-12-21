@@ -84,6 +84,16 @@ public actor AiryConnection {
         }
     }
 
+    /// ピークカット（0xF9）を読む。定期の読み出し（公式アプリと同じ 12 個）には入れず、全体のシートを開いている間だけ、別の Get で読む。
+    /// 0xF9 を返さない機器では、状態から消える（`AiryUnit.peakCut` が nil になる）
+    public func readPeakCut() async throws -> AiryUnit {
+        try await exclusively {
+            let values = try await read([AiryEPC.peakCut])
+            properties[AiryEPC.peakCut] = values[AiryEPC.peakCut]
+            return unit
+        }
+    }
+
     /// 系統の種類（0xF2 の先頭。どれがベースの系統か）を読む。公式アプリは、見つけた直後に1回読む。
     ///
     /// 公式アプリと同じく、`F2 F4 F5` を1回の Get で読む（実機が応答すると分かっている形）。

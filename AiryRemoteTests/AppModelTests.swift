@@ -393,6 +393,36 @@ struct AppModelTests {
         #expect(asked == 1)
     }
 
+    /// ピークカット（0xF9）は、全体のシートを開いている間だけ読む。ふだんの読み出しは公式アプリと同じ 12 個のまま
+    @Test func peakCutIsReadOnlyWhileTheSheetIsOpen() async throws {
+        let bench = Bench()
+        defer { bench.throwAway() }
+        let model = bench.model()
+        await model.enterDemo()
+        let transport = try #require(bench.demoTransport)
+        func askedForF9() async -> Int { await transport.sent.filter { $0.frame.properties.map(\.epc).contains(0xF9) }.count }
+
+        await model.refresh()
+        #expect(await askedForF9() == 0)
+        #expect(model.unit?.peakCut == nil)
+
+        model.watchPeakCut(true)  // シートを開いた
+        try await until("開いてすぐに読まない") { model.unit?.peakCut == false }
+        #expect(await askedForF9() == 1)
+
+        // 壁のリモコンでピークカットを ON にした（実機は INF を送らない）。次の読み出しで出る
+        var f9 = [UInt8](repeating: 0, count: 173)
+        f9[AiryUnit.peakCutIndex] = 0x01
+        await transport.change(0xF9, to: f9)
+        await model.refresh()
+        #expect(model.unit?.peakCut == true)
+
+        model.watchPeakCut(false)  // シートを閉じた
+        let before = await askedForF9()
+        await model.refresh()
+        #expect(await askedForF9() == before)
+    }
+
     @Test func theMotionSensorSettingIsWrittenAndReadBack() async throws {
         let bench = Bench()
         defer { bench.throwAway() }

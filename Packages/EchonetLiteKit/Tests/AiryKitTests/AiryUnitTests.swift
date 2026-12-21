@@ -71,6 +71,20 @@ struct AiryUnitTests {
         #expect(Self.unit([0x88: "40"]).fault == nil)
     }
 
+    /// ピークカットは 0xF9（173 バイト）の 155 バイト目。`01` で ON、`00` で OFF（壁のリモコンで切り替えて見た値。docs/airy-protocol.md §5）
+    @Test func readsPeakCutFromF9() {
+        func f9(_ byte: UInt8, length: Int = 173) -> String {
+            var bytes = [UInt8](repeating: 0, count: length)
+            if length > AiryUnit.peakCutIndex { bytes[AiryUnit.peakCutIndex] = byte }
+            return bytes.map { String(format: "%02x", $0) }.joined()
+        }
+        #expect(Self.unit([0xF9: f9(0x01)]).peakCut == true)
+        #expect(Self.unit([0xF9: f9(0x00)]).peakCut == false)
+        #expect(Self.unit([0xF9: f9(0x31)]).peakCut == nil)  // 知らない値
+        #expect(Self.unit([0xF9: f9(0x01, length: 154)]).peakCut == nil)  // 短い
+        #expect(Self.unit([:]).peakCut == nil)
+    }
+
     @Test func whatWasNotReadIsNil() {
         let unit = Self.unit([0x80: "", 0xB0: "4242"])
         #expect(unit.properties.keys.sorted() == [0xB0])  // 空の EDT（PDC 0）は入れない
