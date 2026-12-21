@@ -243,7 +243,7 @@ Xcode Cloud（`ci_scripts/`。リポジトリのルートに置く。置くだ�
   - `Diagnostics.swift`（`DiagnosticsReport`）: `AiryDiagnostics` を、人に渡せる文字にする。アプリと iOS のバージョン、端末の型、更新のしかた、設定温度の範囲を添える。
     IP アドレス、付けた名前、設定のキー、端末の名前は入れない。画面は `DiagnosticsScreen`（設定画面の「困ったとき」から進む）で、
     作るのも渡すのも利用者が押したときだけ（内容を全部見せてから、共有かコピー。自動では送らない）。デモでも作れる。
-    シミュレータで、デモの診断情報ができて、共有とコピーが出るところまで見た（2026-12-21。`-demo YES -openDiagnostics YES`）。実機では、まだ見ていない。
+    シミュレータで、デモの診断情報ができて、共有とコピーが出るところまで見た（2026-12-21。`-demo YES -openDiagnostics YES`）。実機（TestFlight の版）でも、家の快適エアリーから作れた（同じ日）。
     2台の切り替え（`UnitSwitcher`）は、見出しに名前と印が出るところまで見た（`-demoNetwork both`）。メニューを開いたところと、実機では、まだ見ていない
   - `SavedSettings`: 端末に保存するもの（UserDefaults）の読み書き。JSON にするところと、覚えている一覧の置き方はここ。値の決まり（範囲など）は `AppModel` が見る
   - `DefaultsKey`: UserDefaults のキー（起動引数の名前も兼ねる）。系統とゾーンの名前は `AiryIdentity.settingsKey` ごとに置く。
@@ -386,7 +386,8 @@ Xcode Cloud（`ci_scripts/`。リポジトリのルートに置く。置くだ�
   2023 年は見つかっていた（マルチキャストに応答していたと推定）。
   **原因は、家のネットワークの IGMP snooping（querier なし）だった。** 2026-09-27 に snooping を OFF にしたら、公式アプリもエアリーを見つけた。
   エアリーはマルチキャストの参加を自分からは申告し直さないので、querier のいない snooping ではすぐに外される（`docs/airy-protocol.md` §8）。
-  IGMP の問い合わせには答える（2026-12-21 に Mac から問い合わせを送って確かめた。`docs/igmp-snooping.md`）ので、querier がいれば外れないはず。
+  IGMP の問い合わせには答える（2026-12-21 に Mac から問い合わせを送って確かめた。`docs/igmp-snooping.md`）。snooping を ON にして LAN に querier を置くと、
+  公式アプリが見つけた（2026-12-21。querier をやめると約 4 分半で外れ、snooping を OFF に戻してから直るまで 6 分ほどかかった）。
   このアプリはユニキャストで探すので、この設定に左右されない
 - そのため、マルチキャストだけに頼る作りにはしない。1台の調べ方はどれも同じ（`AiryConnection.identify`）:
   `0x0EF001` の `0xD6`（OPC 1）を読み、そこに載っている `0x0130xx` ごとに、`0x8A` と `0x9F` を1回の Get で読んで識別する

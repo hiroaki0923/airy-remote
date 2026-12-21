@@ -435,6 +435,8 @@ proxy ログ:1541 は、proxy の探索が EPC ごとに1つずつ送った Get 
   echonetlite2mqtt v2.3.0 には IP リストの機能が無い。探索は `EL.search()` のマルチキャスト Get が1回だが、受信したフレームの送信元もすべて機器の候補に登録し、足りない 83、8A、9D、9E、9F をユニキャストで取りに行く。
   ログに残る 11 回の再起動すべてで、6.7–12.8 秒後にエアリーを見つけていた。**observed**（2023 ログ `detail.log:478`、:524）
   検出までの時間が揃っていることなどから、2023 年のエアリーはマルチキャスト検索に応答していたと考えられる。**inferred**
+- `[この家]` **答えなかったのは、IGMP snooping（querier なし）のため。** snooping を ON にすると、エアリーはマルチキャストの検索に答えなくなり、
+  LAN に querier を置くと答えるようになった（2026-12-21。**observed**。`docs/igmp-snooping.md` の「snooping を ON にした実験」）
 - エアリーのノードプロファイルは、ユニキャストの Get（0xD6、プロパティマップ、0x83）には応答する。**observed**
 - `echonet-lite` の `EL.search()` は、0x0EF001 から 0x0EF001 宛てに、OPC 5（D6、83、9D、9E、9F）の Get をマルチキャストで1回送る。
   ガイドラインが勧める形は OPC 1 で D6 だけ。**implemented**
