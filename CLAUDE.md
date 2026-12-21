@@ -120,6 +120,9 @@ INF をマルチキャストで受ける処理は feature flag（`-listensForAnn
   `-demoNetwork airy|two|none|moved|gone|both`（Debug ビルドだけ）は、探す相手を 192.0.2.0/24 の偽のネットワークにする（`DemoNetwork`。ソケットを作らず、設定も別の UserDefaults に置く）。
   `moved` と `gone` は 192.0.2.23 のエアリーを保存した状態で始まり、探し直しを確かめられる。
   `both` は、2台を覚えた状態で始まり、見出しの切り替え（`UnitSwitcher`）を確かめられる。
+  `-demoClock 13:00`（Debug ビルドだけ）は、アプリの時計を、起動したときにその時刻だったことにして進める（`AppClock`）。
+  「最終更新」、おすすめタイマーの「いまの時刻」、デモの系統の運転とキープが、その時刻に揃う。App Store のスクリーンショットを、
+  `xcrun simctl status_bar <UDID> override --time 13:00` と合わせて撮るために使う。デモの値（`Snapshot.sanitized`）では、13:00 なら系統 B が運転になる。
   `-listensForAnnouncements YES` は、224.0.23.0 に join して、エアリーの INF をマルチキャストで受ける（→「構成」の `Announcements`）。
   Mac が家の LAN にいれば、シミュレータで家のエアリーの INF を受けられる。設定画面の「更新」に、通知が届いているかが出る。
   デモはアプリの UserDefaults に保存されるので、`-demo YES` で起動すると、次からは引数なしでもデモで始まる。抜けるには画面の「終了」か `-demo NO`。

@@ -101,10 +101,10 @@ struct ScheduleClock: View {
         .accessibilityHidden(true)
     }
 
-    /// いまの時刻（この端末の時計で）
+    /// いまの時刻（この端末の時計で。`AppClock`）
     private func now(_ layout: ScheduleClockLayout) -> some View {
         TimelineView(.everyMinute) { context in
-            let time = Calendar.current.dateComponents([.hour, .minute], from: context.date)
+            let time = Calendar.current.dateComponents([.hour, .minute], from: AppClock.shifted(context.date))
             let slot = Double((time.hour ?? 0) * 60 + (time.minute ?? 0)) / Double(AiryTimerSchedule.slotMinutes)
             Path { path in
                 path.move(to: layout.point(at: slot, radius: layout.radius - ScheduleClockLayout.band / 2))

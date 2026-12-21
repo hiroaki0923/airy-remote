@@ -57,7 +57,7 @@ struct Surroundings {
                 var fake = try FakeAiry(snapshot: .sanitized)
                 // おすすめタイマーは、この端末の時計で動かす（時間帯を変えると、いまの時刻に合わせて運転とキープが切り替わる）
                 fake.timeOfDay = {
-                    let now = Calendar.current.dateComponents([.hour, .minute], from: .now)
+                    let now = Calendar.current.dateComponents([.hour, .minute], from: AppClock.now())
                     return (now.hour ?? 0, now.minute ?? 0)
                 }
                 fake.settle()  // 始めから、いまの時刻の時間帯どおりにしておく
@@ -84,6 +84,32 @@ struct Surroundings {
 
     /// デモの偽の機器が応答するまでの遅れ
     static let demoLatency: Duration = .milliseconds(250)
+}
+
+/// 画面に出す時刻と、デモの偽のエアリーがおすすめタイマーを動かす時刻の、元になる時計。ふだんは端末の時計そのもの。
+///
+/// Debug ビルドで起動引数 `-demoClock 13:00` を付けると、起動したときにその時刻だったことにして進める。
+/// App Store のスクリーンショットを、ステータスバーの時刻と合わせて撮るため。「最終更新」、おすすめタイマーの「いまの時刻」、
+/// デモの系統の運転とキープ（時間帯といまの時刻で決まる）が、どれもこの時計で揃う
+enum AppClock {
+    static func now() -> Date { shifted(.now) }
+
+    /// 端末の時計の時刻を、この時計の時刻にする（`TimelineView` が渡す時刻など）
+    static func shifted(_ date: Date) -> Date { date.addingTimeInterval(offset) }
+
+    /// 端末の時計からのずれ。初めて使ったとき（起動の直後）に決める
+    private static let offset: TimeInterval = {
+        #if DEBUG
+        guard let text = UserDefaults.standard.string(forKey: DefaultsKey.demoClock) else { return 0 }
+        let parts = text.split(separator: ":").compactMap { Int($0) }
+        guard parts.count == 2, (0..<24).contains(parts[0]), (0..<60).contains(parts[1]) else { return 0 }
+        let now = Date.now
+        guard let start = Calendar.current.date(bySettingHour: parts[0], minute: parts[1], second: 0, of: now) else { return 0 }
+        return start.timeIntervalSince(now)
+        #else
+        return 0
+        #endif
+    }()
 }
 
 #if DEBUG

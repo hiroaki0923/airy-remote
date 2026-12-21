@@ -58,4 +58,6 @@ enum DefaultsKey {
     static let openDetails = "openDetails"
     /// 「エアリーを探す」の相手を偽のネットワークにする（`-demoNetwork airy`、`two`、`none`。Debug ビルドだけ。`DemoNetwork`）
     static let demoNetwork = "demoNetwork"
+    /// アプリの時計を、起動したときにこの時刻だったことにして進める（`-demoClock 13:00`。Debug ビルドだけ。`AppClock`）
+    static let demoClock = "demoClock"
 }
