@@ -459,15 +459,14 @@ struct AppModelTests {
         #expect(f1[14] == 0x31)
     }
 
-    /// 実機は主電源を入れると全系統を ON に戻す（おすすめタイマー未設定のとき）。設定で選べば、切る前に停止していた系統を戻す
-    @Test func powerOnPutsChannelsBackWhenChosenInSettings() async throws {
+    /// 実機はネットワークから主電源を入れると全系統を ON に戻す（おすすめタイマー未設定のとき）。既定では、切る前に停止していた系統を戻す
+    @Test func powerOnPutsChannelsBackByDefault() async throws {
         let bench = Bench()
         defer { bench.throwAway() }
         let model = bench.model()
-        #expect(!model.restoresChannelsAfterPowerOn)
+        #expect(model.restoresChannelsAfterPowerOn)
         #expect(model.restoreDelaySeconds == 3)
         await model.enterDemo()
-        model.setRestoresChannelsAfterPowerOn(true)
         model.setRestoreDelay(seconds: 1)
         model.setRestoreDelay(seconds: 0)  // 範囲の外は受け付けない
         #expect(model.restoreDelaySeconds == 1)
@@ -486,6 +485,26 @@ struct AppModelTests {
         let next = bench.model()
         #expect(next.restoresChannelsAfterPowerOn)
         #expect(next.restoreDelaySeconds == 1)
+    }
+
+    /// 設定で OFF にすれば、主電源を入れた後に系統を戻さない（エアリーが ON にしたまま）
+    @Test func powerOnLeavesChannelsWhenTurnedOffInSettings() async throws {
+        let bench = Bench()
+        defer { bench.throwAway() }
+        let model = bench.model()
+        await model.enterDemo()
+        model.setRestoresChannelsAfterPowerOn(false)
+
+        await model.setPower(false).value
+        await model.setPower(true).value
+        #expect(await bench.demoTransport?.sent.last { $0.frame.esv == .setC }?.frame.properties.map(\.epc) == [0x80])
+        #expect(model.failures.isEmpty)
+        #expect(model.unit?.power == .on)
+        // おすすめタイマーが OFF の系統 A は、止めてあっても運転になったまま（B と C は時間帯しだいで on か keep）
+        #expect(model.unit?.channels.first?.operation == .on)
+
+        let next = bench.model()
+        #expect(!next.restoresChannelsAfterPowerOn)
     }
 
     /// デモで送った操作が、デモを終えた後に終わっても、本物のエアリーの画面に失敗や途中経過を残さない

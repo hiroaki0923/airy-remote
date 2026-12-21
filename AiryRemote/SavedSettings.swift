@@ -33,9 +33,9 @@ struct SavedSettings {
         }
     }
 
-    /// 主電源を入れた後に系統を戻すか
+    /// 主電源を入れた後に系統を戻すか。保存していなければ戻す（ネットワークから入れると、止めてあった系統まで運転になるので。CLAUDE.md「主電源」）
     var restoresChannelsAfterPowerOn: Bool {
-        get { defaults.bool(forKey: DefaultsKey.restoresChannelsAfterPowerOn) }
+        get { defaults.object(forKey: DefaultsKey.restoresChannelsAfterPowerOn) as? Bool ?? true }
         nonmutating set { defaults.set(newValue, forKey: DefaultsKey.restoresChannelsAfterPowerOn) }
     }
 

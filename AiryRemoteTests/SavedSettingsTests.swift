@@ -21,7 +21,7 @@ struct SavedSettingsTests {
         #expect(settings.address == "")
         #expect(!settings.demo)
         #expect(settings.setpointBounds == nil)
-        #expect(!settings.restoresChannelsAfterPowerOn)
+        #expect(settings.restoresChannelsAfterPowerOn)  // 何も保存していなければ戻す
         #expect(settings.restoreDelaySeconds == nil)
         #expect(settings.roster == AiryRoster())
         #expect(settings.names(for: Self.unit(23, key: "a")) == UnitNames())
@@ -33,14 +33,14 @@ struct SavedSettingsTests {
         settings.address = "192.0.2.23"
         settings.demo = true
         settings.setpointBounds = (18, 28)
-        settings.restoresChannelsAfterPowerOn = true
+        settings.restoresChannelsAfterPowerOn = false  // 既定（戻す）と違う値を保存する
         settings.restoreDelaySeconds = 5
 
         let again = self.settings()
         #expect(again.address == "192.0.2.23")
         #expect(again.demo)
         #expect(again.setpointBounds?.lower == 18 && again.setpointBounds?.upper == 28)
-        #expect(again.restoresChannelsAfterPowerOn)
+        #expect(!again.restoresChannelsAfterPowerOn)
         #expect(again.restoreDelaySeconds == 5)
     }
 
