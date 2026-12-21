@@ -624,7 +624,7 @@ final class AppModel {
             readProblem = nil
             refindOutcome = nil
             refindRequested = false
-            lastUpdated = .now
+            lastUpdated = AppClock.now()
             guard commandsFinished == finishedBefore else {
                 // 読んでいる間に操作が終わった。読んだ値のほうが古いかもしれないので、読み直す
                 refreshAgain = true
