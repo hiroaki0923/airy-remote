@@ -159,6 +159,7 @@ Xcode Cloud（`ci_scripts/`。リポジトリのルートに置く。置くだ�
 - スクリプトは、偽の brew と作りものの Team ID を使って、捨ててよい clone の中で確かめた（2026-12-21）。
   Xcode Cloud の上でも、main へのマージで始まったビルドとアーカイブが通った（2026-12-21。アーカイブは、パッケージのテストを含めて約 3 分。エラーも警告も 0）。
   結果は GitHub のコミットのチェック（`gh api repos/<owner>/<repo>/commits/<sha>/check-runs`）でも見られる。詳しいログは App Store Connect にしか無い。
+  1.0 は App Store で公開された（2026-12-23。https://apps.apple.com/jp/app/airyremote/id6850012936 。カテゴリはライフスタイル、4+、日本のみ、無料）。
   1.0 のビルドは TestFlight に上がり、iPhone に入れられた（2026-12-21）。Mac から直接入れた開発用の版の上には入らなかったので、いったん削除して入れ直した（設定は消える）
 - ワークフローにアクションを足すときは、Xcode の側で編集する（Report navigator の Cloud タブ →「Edit Workflow…」）。
   App Store Connect の画面では、足したアーカイブのアクションでスキームの一覧が「結果なし」になった（2026-12-21。ビルドを 1 回も走らせていないとき。
