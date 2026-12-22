@@ -22,7 +22,9 @@
 
 ## 入手
 
-App Store では、まだ配布していません。いまは、自分でビルドして iPhone に入れる形です。
+[App Store](https://apps.apple.com/jp/app/airyremote/id6850012936) で配布しています。無料で、iOS 17 以降の iPhone で使えます。
+
+自分でビルドして iPhone に入れることもできます。
 
 ### 自分でビルドする
 
